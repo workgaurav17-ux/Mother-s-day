@@ -103,19 +103,14 @@
         /* Balloon Colors */
         .c1 .css-balloon { background: radial-gradient(circle at 30% 30%, #ffb3c1, #c9184a); }
         .c1 .css-balloon::after { border-bottom-color: #c9184a; }
-        
         .c2 .css-balloon { background: radial-gradient(circle at 30% 30%, #ffd6a5, #ff9f1c); }
         .c2 .css-balloon::after { border-bottom-color: #ff9f1c; }
-        
         .c3 .css-balloon { background: radial-gradient(circle at 30% 30%, #caffbf, #38b000); }
         .c3 .css-balloon::after { border-bottom-color: #38b000; }
-        
         .c4 .css-balloon { background: radial-gradient(circle at 30% 30%, #9bf6ff, #0077b6); }
         .c4 .css-balloon::after { border-bottom-color: #0077b6; }
-        
         .c5 .css-balloon { background: radial-gradient(circle at 30% 30%, #bdb2ff, #5a189a); }
         .c5 .css-balloon::after { border-bottom-color: #5a189a; }
-        
         .c6 .css-balloon { background: radial-gradient(circle at 30% 30%, #ffc6ff, #b5179e); }
         .c6 .css-balloon::after { border-bottom-color: #b5179e; }
 
@@ -127,12 +122,19 @@
         }
         @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        /* MAGIC MASONRY COLLAGE (No Cutting!) */
+        /* MAGIC MASONRY COLLAGE */
         .collage-mode {
             display: block; column-count: 2; column-gap: 12px;
             width: 100%; max-width: 600px;
         }
         .collage-mode .item-box { display: inline-block; margin-bottom: 12px; width: 100%; break-inside: avoid; }
+        
+        /* Landscape Image Span Rule */
+        .collage-mode .span-full {
+            column-span: all; /* Makes the image take full width across both columns */
+            width: 100%;
+            margin-top: 10px;
+        }
 
         /* Page 3 */
         .final-photo-container {
@@ -185,7 +187,8 @@
                 <div class="balloon-wrapper c5"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="IMG-20241002-WA0069.jpg" class="revealed-img">
             </div>
-            <div class="item-box" onclick="pop(this)">
+            <!-- Added "span-full" class specifically for the bottom landscape selfie -->
+            <div class="item-box span-full" onclick="pop(this)">
                 <div class="balloon-wrapper c6"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="WhatsApp Image 2026-02-11 at 6.17.30 PM.jpeg" class="revealed-img">
             </div>
