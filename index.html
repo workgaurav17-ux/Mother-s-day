@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day Maa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ff8fa3;
+            --dark-pink: #ff4d6d;
+            --soft-bg: #fff0f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--soft-bg);
+            color: #590d22;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Flying Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            color: var(--primary-pink);
+            font-size: 20px;
+            animation: fly 10s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Page 1: Hero Section */
+        #page1 h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem; /* Extra large */
+            line-height: 1.1;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 1);
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:active { transform: scale(0.9); }
+
+        /* Page 2: Balloon Section */
+        .instruction-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .balloon-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .item-box {
+            position: relative;
+            width: calc(50% - 10px); /* Mobile grid */
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .balloon-icon {
+            font-size: 4rem;
+            animation: wobble 2s infinite ease-in-out;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg) translateY(0); }
+            50% { transform: rotate(5deg) translateY(-10px); }
+        }
+
+        .revealed-img {
+            display: none;
+            width: 100%;
+            height: auto; /* Original ratio */
+            border-radius: 10px;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Collage Mode */
+        .collage-mode {
+            display: block !important;
+            columns: 2; /* Masonry style collage */
+            column-gap: 10px;
+            padding: 10px;
+        }
+
+        .collage-mode .item-box {
+            width: 100%;
+            display: block;
+            margin-bottom: 10px;
+            min-height: auto;
+        }
+
+        /* Page 3: Final Page */
+        .final-photo-container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 10px;
+            padding-bottom: 30px;
+            transform: rotate(-2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .final-photo-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+        }
+
+        .message-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #590d22;
+            border-left: 5px solid var(--dark-pink);
+            max-width: 500px;
+            text-align: left;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 400px) {
+            #page1 h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div id="page1" class="page active">
+        <h1>Happy<br>Mother's<br>Day</h1>
+        <button class="btn" onclick="showPage('page2')">Surprise Dekhein ✨</button>
+    </div>
+
+    <div id="page2" class="page">
+        <p class="instruction-text">Balloon ko touch karke phodiye! 🎈</p>
+        <div class="balloon-container" id="gridContainer">
+            <div class="item-box" onclick="pop(this)">
+                <span class="balloon-icon">🎈</span>
+                <img src="20241001_070614_1.jpg" class="revealed-img">
+            </div>
+            <div class="item-box" onclick="pop(this)">
+                <span class="balloon-icon">🎈</span>
+                <img src="20241001_170640.jpg" class="revealed-img">
+            </div>
+            <div class="item-box" onclick="pop(this)">
+                <span class="balloon-icon">🎈</span>
+                <img src="20251026_194241.jpg" class="revealed-img">
+            </div>
+            <div class="item-box" onclick="pop(this)">
+                <span class="balloon-icon">🎈</span>
+                <img src="IMG-20181020-WA0056.jpg" class="revealed-img">
+            </div>
+            <div class="item-box" onclick="pop(this)">
+                <span class="balloon-icon">🎈</span>
+                <img src="IMG-20241002-WA0069.jpg" class="revealed-img">
+            </div>
+            <div class="item-box" onclick="pop(this)">
+                <span class="balloon-icon">🎈</span>
+                <img src="WhatsApp Image 2026-02-11 at 6.17.30 PM.jpeg" class="revealed-img">
+            </div>
+        </div>
+        <button id="nextBtn" class="btn" style="display:none; margin-top:30px;" onclick="showPage('page3')">Next ➔</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="final-photo-container">
+            <img src="fam.jpg" alt="Family">
+        </div>
+        <div class="message-box">
+            <strong>Maa,</strong><br><br>
+            Aap sirf is ghar ki sadasya nahi, balki hamari poori duniya ki "dharkan" hain. Aapki mamta ne hi hamein har mushkil se ladna sikhaya hai. <br><br>
+            Aapki muskurahat se hi ye ghar raushan hota hai, aur sach toh ye hai ki aapke bina hamari ye choti si family kabhi itni khush nahi hoti. Har dukh me sahara banne ke liye aur har khushi me saath dene ke liye shukriya. <br><br>
+            <strong>Aapko Mother's Day ki dher saari mubarakbaad! ❤️</strong>
+        </div>
+    </div>
+
+    <script>
+        // 1. Generate Floating Hearts Background
+        const heartsBg = document.getElementById('heartsBg');
+        const heartIcons = ['❤️', '💖', '💗', '💓', '🌸'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heartsBg.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 10000);
+        }
+        setInterval(createHeart, 400);
+
+        // 2. Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // 3. Balloon Popping Logic
+        let pops = 0;
+        function pop(el) {
+            if (el.classList.contains('is-popped')) return;
+            
+            el.classList.add('is-popped');
+            el.querySelector('.balloon-icon').style.display = 'none';
+            el.querySelector('.revealed-img').style.display = 'block';
+            
+            pops++;
+            if (pops === 6) {
+                setTimeout(() => {
+                    document.getElementById('gridContainer').classList.add('collage-mode');
+                    document.querySelector('.instruction-text').innerText = "Hamari Pyaari Yaadein! ✨";
+                    document.getElementById('nextBtn').style.display = 'block';
+                }, 600);
+            }
+        }
+    </script>
+</body>
+</html>
