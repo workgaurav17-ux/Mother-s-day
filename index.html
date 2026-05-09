@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Mother's Day Maa</title>
     
+    <!-- Stylish Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     
     <style>
@@ -32,24 +33,13 @@
         /* Flying Hearts Background */
         .hearts-bg {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; overflow: hidden; pointer-events: none;
         }
-
         .heart {
-            position: absolute;
-            bottom: -10%;
-            color: var(--primary-pink);
-            font-size: 20px;
-            animation: fly 10s linear infinite;
-            opacity: 0.6;
+            position: absolute; bottom: -10%; color: var(--primary-pink);
+            font-size: 20px; animation: fly 10s linear infinite; opacity: 0.5;
         }
-
         @keyframes fly {
             0% { transform: translateY(0) rotate(0deg); opacity: 0; }
             10% { opacity: 0.6; }
@@ -57,187 +47,154 @@
             100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
         }
 
-        /* Page Transitions */
+        /* Pages */
         .page {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
-            text-align: center;
-            animation: fadeIn 1s ease;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px; text-align: center;
+            animation: fadeIn 0.8s ease; width: 100%;
         }
-
         .active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        /* Page 1: Hero Section */
+        /* Page 1 */
         #page1 h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 4.5rem; /* Extra large */
-            line-height: 1.1;
-            color: var(--dark-pink);
-            margin-bottom: 20px;
-            text-shadow: 3px 3px 0px rgba(255, 255, 255, 1);
+            font-size: 4.5rem; line-height: 1.1; color: var(--dark-pink);
+            margin-bottom: 25px; text-shadow: 2px 2px 0px rgba(255,255,255,1);
         }
 
-        /* Buttons */
         .btn {
-            background: var(--dark-pink);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.3rem;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
-            font-weight: 700;
-            transition: 0.3s;
+            background: var(--dark-pink); color: white; border: none; padding: 15px 40px;
+            font-size: 1.2rem; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4); font-weight: 700; transition: 0.3s;
         }
+        .btn:active { transform: scale(0.92); }
 
-        .btn:active { transform: scale(0.9); }
-
-        /* Page 2: Balloon Section */
-        .instruction-text {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-
+        /* Page 2 - Balloons & Grid */
+        .instruction-text { font-size: 1.2rem; margin-bottom: 30px; font-weight: 600; color: #a53860; }
+        
         .balloon-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            width: 100%;
-            max-width: 600px;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+            width: 100%; max-width: 500px; justify-items: center; align-items: center;
         }
 
-        .item-box {
+        .item-box { position: relative; width: 100%; display: flex; justify-content: center; }
+
+        /* Realistic 3D Balloons */
+        .balloon-wrapper {
+            display: flex; flex-direction: column; align-items: center; cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+        .item-box:nth-child(even) .balloon-wrapper { animation-delay: 1.5s; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .css-balloon {
+            width: 70px; height: 90px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
             position: relative;
-            width: calc(50% - 10px); /* Mobile grid */
-            min-height: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.2);
         }
-
-        .balloon-icon {
-            font-size: 4rem;
-            animation: wobble 2s infinite ease-in-out;
+        .css-balloon::after {
+            content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+            border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 8px solid;
         }
+        .string { width: 1.5px; height: 60px; background: rgba(0,0,0,0.3); margin-top: -2px; }
 
-        @keyframes wobble {
-            0%, 100% { transform: rotate(-5deg) translateY(0); }
-            50% { transform: rotate(5deg) translateY(-10px); }
-        }
+        /* Balloon Colors */
+        .c1 .css-balloon { background: radial-gradient(circle at 30% 30%, #ffb3c1, #c9184a); }
+        .c1 .css-balloon::after { border-bottom-color: #c9184a; }
+        
+        .c2 .css-balloon { background: radial-gradient(circle at 30% 30%, #ffd6a5, #ff9f1c); }
+        .c2 .css-balloon::after { border-bottom-color: #ff9f1c; }
+        
+        .c3 .css-balloon { background: radial-gradient(circle at 30% 30%, #caffbf, #38b000); }
+        .c3 .css-balloon::after { border-bottom-color: #38b000; }
+        
+        .c4 .css-balloon { background: radial-gradient(circle at 30% 30%, #9bf6ff, #0077b6); }
+        .c4 .css-balloon::after { border-bottom-color: #0077b6; }
+        
+        .c5 .css-balloon { background: radial-gradient(circle at 30% 30%, #bdb2ff, #5a189a); }
+        .c5 .css-balloon::after { border-bottom-color: #5a189a; }
+        
+        .c6 .css-balloon { background: radial-gradient(circle at 30% 30%, #ffc6ff, #b5179e); }
+        .c6 .css-balloon::after { border-bottom-color: #b5179e; }
 
+        /* Hidden Images (Original Ratio) */
         .revealed-img {
-            display: none;
-            width: 100%;
-            height: auto; /* Original ratio */
-            border-radius: 10px;
-            border: 4px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none; width: 100%; height: auto;
+            border-radius: 12px; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        /* Collage Mode */
+        /* MAGIC MASONRY COLLAGE (No Cutting!) */
         .collage-mode {
-            display: block !important;
-            columns: 2; /* Masonry style collage */
-            column-gap: 10px;
-            padding: 10px;
+            display: block; column-count: 2; column-gap: 12px;
+            width: 100%; max-width: 600px;
         }
+        .collage-mode .item-box { display: inline-block; margin-bottom: 12px; width: 100%; break-inside: avoid; }
 
-        .collage-mode .item-box {
-            width: 100%;
-            display: block;
-            margin-bottom: 10px;
-            min-height: auto;
-        }
-
-        /* Page 3: Final Page */
+        /* Page 3 */
         .final-photo-container {
-            width: 100%;
-            max-width: 400px;
-            background: white;
-            padding: 10px;
-            padding-bottom: 30px;
-            transform: rotate(-2deg);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
+            width: 100%; max-width: 350px; background: white; padding: 12px 12px 30px 12px;
+            transform: rotate(-3deg); box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin-bottom: 25px;
         }
-
-        .final-photo-container img {
-            width: 100%;
-            height: auto;
-            border-radius: 2px;
-        }
-
+        .final-photo-container img { width: 100%; height: auto; border-radius: 4px; display: block; }
+        
         .message-box {
-            background: white;
-            padding: 20px;
-            border-radius: 20px;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #590d22;
-            border-left: 5px solid var(--dark-pink);
-            max-width: 500px;
-            text-align: left;
+            background: rgba(255, 255, 255, 0.85); padding: 25px; border-radius: 15px;
+            font-size: 1.1rem; line-height: 1.7; color: #590d22;
+            border: 2px dashed #ffb3c1; max-width: 450px; text-align: left;
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 400px) {
-            #page1 h1 { font-size: 3.5rem; }
-        }
+        @media (max-width: 400px) { #page1 h1 { font-size: 3.8rem; } }
     </style>
 </head>
 <body>
 
     <div class="hearts-bg" id="heartsBg"></div>
 
+    <!-- PAGE 1 -->
     <div id="page1" class="page active">
         <h1>Happy<br>Mother's<br>Day</h1>
         <button class="btn" onclick="showPage('page2')">Surprise Dekhein ✨</button>
     </div>
 
+    <!-- PAGE 2 -->
     <div id="page2" class="page">
-        <p class="instruction-text">Balloon ko touch karke phodiye! 🎈</p>
+        <p class="instruction-text" id="instText">Balloon ko touch karke phodiye!</p>
+        
         <div class="balloon-container" id="gridContainer">
             <div class="item-box" onclick="pop(this)">
-                <span class="balloon-icon">🎈</span>
+                <div class="balloon-wrapper c1"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="20241001_070614_1.jpg" class="revealed-img">
             </div>
             <div class="item-box" onclick="pop(this)">
-                <span class="balloon-icon">🎈</span>
+                <div class="balloon-wrapper c2"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="20241001_170640.jpg" class="revealed-img">
             </div>
             <div class="item-box" onclick="pop(this)">
-                <span class="balloon-icon">🎈</span>
+                <div class="balloon-wrapper c3"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="20251026_194241.jpg" class="revealed-img">
             </div>
             <div class="item-box" onclick="pop(this)">
-                <span class="balloon-icon">🎈</span>
+                <div class="balloon-wrapper c4"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="IMG-20181020-WA0056.jpg" class="revealed-img">
             </div>
             <div class="item-box" onclick="pop(this)">
-                <span class="balloon-icon">🎈</span>
+                <div class="balloon-wrapper c5"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="IMG-20241002-WA0069.jpg" class="revealed-img">
             </div>
             <div class="item-box" onclick="pop(this)">
-                <span class="balloon-icon">🎈</span>
+                <div class="balloon-wrapper c6"><div class="css-balloon"></div><div class="string"></div></div>
                 <img src="WhatsApp Image 2026-02-11 at 6.17.30 PM.jpeg" class="revealed-img">
             </div>
         </div>
-        <button id="nextBtn" class="btn" style="display:none; margin-top:30px;" onclick="showPage('page3')">Next ➔</button>
+
+        <button id="nextBtn" class="btn" style="display:none; margin-top:25px;" onclick="showPage('page3')">Next ➔</button>
     </div>
 
+    <!-- PAGE 3 -->
     <div id="page3" class="page">
         <div class="final-photo-container">
             <img src="fam.jpg" alt="Family">
@@ -251,46 +208,48 @@
     </div>
 
     <script>
-        // 1. Generate Floating Hearts Background
+        // Floating Hearts Logic
         const heartsBg = document.getElementById('heartsBg');
-        const heartIcons = ['❤️', '💖', '💗', '💓', '🌸'];
-        
+        const heartIcons = ['❤️', '💖', '🌸', '✨'];
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
             heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
             heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
-            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
             heartsBg.appendChild(heart);
-            
-            setTimeout(() => { heart.remove(); }, 10000);
+            setTimeout(() => heart.remove(), 10000);
         }
-        setInterval(createHeart, 400);
+        setInterval(createHeart, 500);
 
-        // 2. Navigation
+        // Page Navigation
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
-            window.scrollTo(0,0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // 3. Balloon Popping Logic
+        // Pop Logic + Masonry Trigger
         let pops = 0;
         function pop(el) {
             if (el.classList.contains('is-popped')) return;
-            
             el.classList.add('is-popped');
-            el.querySelector('.balloon-icon').style.display = 'none';
+            
+            // Mobile Vibrate
+            if(navigator.vibrate) navigator.vibrate(40);
+            
+            el.querySelector('.balloon-wrapper').style.display = 'none';
             el.querySelector('.revealed-img').style.display = 'block';
             
             pops++;
             if (pops === 6) {
                 setTimeout(() => {
+                    // Activate Masonry Collage
                     document.getElementById('gridContainer').classList.add('collage-mode');
-                    document.querySelector('.instruction-text').innerText = "Hamari Pyaari Yaadein! ✨";
+                    document.getElementById('instText').innerText = "Hamari Pyaari Yaadein ✨";
                     document.getElementById('nextBtn').style.display = 'block';
-                }, 600);
+                }, 500);
             }
         }
     </script>
